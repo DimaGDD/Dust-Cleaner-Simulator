@@ -51,11 +51,28 @@ namespace Game.Features.Player
 
         private void MoveCharacter()
         {
+            RotateTowardsCamera();
             CalculateHorizontalMovement();
             CalculateGravity();
 
             Vector3 finalMovement = _horizontalMovement + new Vector3(0, _verticalVelocity, 0);
             _characterController.Move(finalMovement * Time.deltaTime);
+        }
+
+        private void RotateTowardsCamera()
+        {
+            Vector3 cameraForward = _cameraTransform.forward;
+            cameraForward.y = 0f;
+
+            if (cameraForward.sqrMagnitude < 0.0001f)
+                return;
+
+            cameraForward.Normalize();
+
+            float targetAngle = Mathf.Atan2(cameraForward.x, cameraForward.z) * Mathf.Rad2Deg;
+            Quaternion targetRotation = Quaternion.Euler(0f, targetAngle, 0f);
+
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
         }
 
         private void CalculateHorizontalMovement()
@@ -73,18 +90,9 @@ namespace Game.Features.Player
             Vector3 moveDirection = forward * input.y + right * input.x;
 
             if (moveDirection.sqrMagnitude > 0.01f)
-            {
-                float targetAngle = Mathf.Atan2(moveDirection.x, moveDirection.z) * Mathf.Rad2Deg;
-                Quaternion targetRotation = Quaternion.Euler(0f, targetAngle, 0f);
-
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
-
                 _horizontalMovement = moveDirection.normalized * _moveSpeed;
-            }
             else
-            {
                 _horizontalMovement = Vector3.zero;
-            }
         }
 
         private void CalculateGravity()
