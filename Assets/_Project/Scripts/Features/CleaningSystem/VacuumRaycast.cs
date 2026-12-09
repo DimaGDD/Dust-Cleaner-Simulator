@@ -6,18 +6,30 @@ namespace Game.Features.CleaningSystem
 {
     public class VacuumRaycast : MonoBehaviour
     {
+        [Header("Settings")]
+        [SerializeField] private float distance = 10f;
+        [SerializeField] private LayerMask surfaceLayer;
+
+        private Camera _mainCamera;
+
         private PlayerInputHandler _playerInputHandler;
-        public float distance = 10f;
-        public LayerMask surfaceLayer;
 
         private void Awake()
         {
+            _mainCamera = Camera.main;
             _playerInputHandler = GetComponent<PlayerInputHandler>();
+        }
+
+        private void Update()
+        {
+            if (_playerInputHandler.IsLeftMouseHeld)
+            {
+                Clean();
+            }
         }
 
         private void Clean()
         {
-            print("qdssa");
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Ray ray = Camera.main.ScreenPointToRay(mousePosition);
             
@@ -29,16 +41,6 @@ namespace Game.Features.CleaningSystem
                     surface.Clean(hit.textureCoord);
                 }
             }
-        }
-
-        private void OnEnable()
-        {
-            _playerInputHandler.LeftMousePressed += Clean;
-        }
-
-        private void OnDisable()
-        {
-            _playerInputHandler.LeftMousePressed -= Clean;
         }
     }
 }

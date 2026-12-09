@@ -755,8 +755,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b295589f614bf342b9bbe041f02e886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Features.CleaningSystem::Game.Features.CleaningSystem.CleanableSurface
-  maskResolution: 1024
-  brushSize: 0.1
+  _maskResolution: 1024
+  _brushSize: 0.1
 --- !u!64 &2033812973
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -971,6 +971,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1220041546021217483, guid: c06135bbe6820644f88e940c8ab22ca4, type: 3}
+      propertyPath: _inputActionAsset
+      value: 
+      objectReference: {fileID: -944628639613478452, guid: 0d17fb29b3f45404e82bf07420cf8ef6, type: 3}
+    - target: {fileID: 1220041546021217483, guid: c06135bbe6820644f88e940c8ab22ca4, type: 3}
+      propertyPath: _inputAction.m_Name
+      value: Input
+      objectReference: {fileID: 0}
+    - target: {fileID: 1220041546021217483, guid: c06135bbe6820644f88e940c8ab22ca4, type: 3}
+      propertyPath: _inputActionReference.m_Name
+      value: Input Action Reference
+      objectReference: {fileID: 0}
     - target: {fileID: 4976855440551118731, guid: c06135bbe6820644f88e940c8ab22ca4, type: 3}
       propertyPath: _cameraTarget
       value: 

@@ -5,31 +5,27 @@ namespace Game.Features.CleaningSystem
 {
     public class CleanableSurface : MonoBehaviour
     {
-        public int maskResolution = 1024;
-        public float brushSize = 0.1f; 
+        [Header("Settings")]
+        [SerializeField] private int _maskResolution = 1024;
+        [SerializeField] private float _brushSize = 0.1f; 
 
         private RenderTexture _maskRT;
         private Material _material;
         private Texture2D _brushTex;
 
-        void Start()
+        private void Start()
         {
-            // 1. Создаем копию материала для этого объекта
             _material = GetComponent<Renderer>().material;
 
-            // 2. Создаем текстуру-маску
-            _maskRT = new RenderTexture(maskResolution, maskResolution, 0, GraphicsFormat.R8_UNorm);
+            _maskRT = new RenderTexture(_maskResolution, _maskResolution, 0, GraphicsFormat.R8_UNorm);
             _maskRT.Create();
 
-            // 3. Заливаем ЧЕРНЫМ цветом (0 = полностью грязно)
             RenderTexture.active = _maskRT;
             GL.Clear(true, true, Color.black); 
             RenderTexture.active = null;
 
-            // 4. Передаем в шейдер
             _material.SetTexture("_Mask", _maskRT);
 
-            // 5. Создаем БЕЛУЮ кисть
             _brushTex = CreateSoftBrush(64);
         }
 
@@ -37,13 +33,12 @@ namespace Game.Features.CleaningSystem
         {
             RenderTexture.active = _maskRT;
             GL.PushMatrix();
-            GL.LoadPixelMatrix(0, maskResolution, maskResolution, 0);
+            GL.LoadPixelMatrix(0, _maskResolution, _maskResolution, 0);
 
-            float px = uv.x * maskResolution;
-            float py = (1f - uv.y) * maskResolution;
-            float size = brushSize * maskResolution;
+            float px = uv.x * _maskResolution;
+            float py = (1f - uv.y) * _maskResolution;
+            float size = _brushSize * _maskResolution;
 
-            // Рисуем БЕЛЫМ цветом (1 = чисто)
             Graphics.DrawTexture(new Rect(px - size / 2, py - size / 2, size, size), _brushTex);
 
             GL.PopMatrix();
@@ -63,7 +58,7 @@ namespace Game.Features.CleaningSystem
                 {
                     float dist = Vector2.Distance(new Vector2(x, y), center);
                     float alpha = Mathf.Clamp01(1f - (dist / radius));
-                    pixels[y * size + x] = new Color(1f, 1f, 1f, alpha); // БЕЛЫЙ ЦВЕТ
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
                 }
             }
             tex.SetPixels(pixels);

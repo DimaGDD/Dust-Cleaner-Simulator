@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Game.Core.Input;
 
 namespace Game.Features.Player
 {
@@ -8,31 +9,62 @@ namespace Game.Features.Player
         public event System.Action JumpPressed;
         public event System.Action LeftMousePressed;
 
-        [SerializeField] private SO_InputActions _inputActions;
+        private IA_Player _controls;
 
         public Vector2 LookInput { get; private set; }
         public Vector2 MoveInput { get; private set; }
+        public bool IsLeftMouseHeld => _leftMouseAction != null && _leftMouseAction.IsPressed();
 
-        private InputActionReference _lookAction;
-        private InputActionReference _moveAction;
-        private InputActionReference _jumpAction;
-        private InputActionReference _leftMouseAction;
+        private InputAction _lookAction;
+        private InputAction _moveAction;
+        private InputAction _jumpAction;
+        private InputAction _leftMouseAction;
 
         private void Awake()
         {
-            _lookAction = _inputActions.LookInput;
-            _moveAction = _inputActions.MoveInput;
-            _jumpAction = _inputActions.JumpInput;
-            _leftMouseAction = _inputActions.LeftMouseInput;
+            _controls = new IA_Player();
 
-            _jumpAction.action.performed += ctx => JumpPressed?.Invoke();
-            _leftMouseAction.action.performed += ctx => LeftMousePressed?.Invoke();
+            _lookAction = _controls.AM_PlayerMain.Look;
+            _moveAction = _controls.AM_PlayerMain.Move;
+            _jumpAction = _controls.AM_PlayerMain.Jump;
+            _leftMouseAction = _controls.AM_PlayerMain.LeftMouse;
+        }
+
+        private void OnEnable()
+        {
+            _controls.AM_PlayerMain.Enable();
+
+            _jumpAction.performed += OnJumpPerformed;
+            _leftMouseAction.performed += OnLeftMousePerformed;
+        }
+
+        private void OnDisable()
+        {
+            _jumpAction.performed -= OnJumpPerformed;
+            _leftMouseAction.performed -= OnLeftMousePerformed;
+
+            _controls.AM_PlayerMain.Disable();
+        }
+
+        private void OnDestroy()
+        {
+            _controls.Dispose();
         }
 
         private void Update()
         {
-            MoveInput = _moveAction.action.ReadValue<Vector2>();
-            LookInput = _lookAction.action.ReadValue<Vector2>();
+            MoveInput = _moveAction.ReadValue<Vector2>();
+            LookInput = _lookAction.ReadValue<Vector2>();
+        }
+
+        private void OnJumpPerformed(InputAction.CallbackContext context)
+        {
+            JumpPressed?.Invoke();
+        }
+
+        private void OnLeftMousePerformed(InputAction.CallbackContext context)
+        {
+            LeftMousePressed?.Invoke();
         }
     }
 }
