@@ -15,3 +15,4 @@ MonoBehaviour:
   _lookInput: {fileID: -1179453415978303090, guid: 0d17fb29b3f45404e82bf07420cf8ef6, type: 3}
   _moveInput: {fileID: -2955757753171449098, guid: 0d17fb29b3f45404e82bf07420cf8ef6, type: 3}
   _jumpInput: {fileID: -7479517818053059516, guid: 0d17fb29b3f45404e82bf07420cf8ef6, type: 3}
+  _leftMouseInput: {fileID: -9117888872095110400, guid: 0d17fb29b3f45404e82bf07420cf8ef6, type: 3}

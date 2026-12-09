@@ -9,10 +9,12 @@ namespace Game.Features.Player
         [SerializeField] private InputActionReference _lookInput;
         [SerializeField] private InputActionReference _moveInput;
         [SerializeField] private InputActionReference _jumpInput;
+        [SerializeField] private InputActionReference _leftMouseInput;
 
 
         public InputActionReference LookInput { get { return _lookInput; } }
         public InputActionReference MoveInput { get { return _moveInput; } }
         public InputActionReference JumpInput { get { return _jumpInput; } }
+        public InputActionReference LeftMouseInput { get { return _leftMouseInput; } }
     }
 }
