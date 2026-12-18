@@ -1,6 +1,6 @@
 # Chisto!
 
-![](assets\8bfb8f340716a9a591dd791a8521495d1e51dd9e.PNG)
+![](docs/photo/main-art.png)
 
 Уютный 3D-симулятор уборки от первого лица | Целевая платформа PC / Steam
 
